@@ -1,0 +1,14 @@
+
+# Node modules
+backend/node_modules/
+frontend/node_modules/
+
+# Environment files
+.env
+.env.*
+backend/.env
+frontend/.env
+
+# Build files
+frontend/dist/
+frontend/build/
