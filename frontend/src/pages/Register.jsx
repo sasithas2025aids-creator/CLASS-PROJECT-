@@ -1,80 +1,93 @@
 
-import { useState } from 'react';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { registerSchema } from "../components/formschema/registerschema";
+import { useNavigate } from "react-router-dom";
+import API from "../components/api";
 
 function Register() {
+    const navigate = useNavigate();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
-  function formsubmit(e) {
-    e.preventDefault();
-
-    console.log({
-      name,
-      email,
-      password
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver: zodResolver(registerSchema)
     });
-  }
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    const onSubmit1 = async (data) => {
+        console.log(data);
 
-      <div className="w-full max-w-sm bg-white p-8 rounded-lg shadow-md">
+        try {
+            const response = await API.post("/api/user/register", data);
 
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
-          Register
-        </h2>
+            if (response.data.success === true) {
+                alert("Registration successful!");
+                navigate("/");
+            } else {
+                console.log(response.data);
+            }
 
-        <form onSubmit={formsubmit}>
+        } catch (error) {
+            console.log("Registration Error:", error.response?.data || error.message);
+        }
+    };
 
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2">Name</label>
-            <input
-              type="text"
-              placeholder="Enter your name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="w-full border border-gray-300 p-2 rounded-md focus:border-blue-500"
-            />
-          </div>
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 flex justify-center items-center p-4">
 
-          <div className="mb-4">
-            <label className="block text-gray-700 mb-2">Email ID</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full border border-gray-300 p-2 rounded-md focus:border-blue-500"
-            />
-          </div>
+            <form
+                onSubmit={handleSubmit(onSubmit1)}
+                className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md flex flex-col gap-2"
+            >
 
-          <div className="mb-6">
-            <label className="block text-gray-700 mb-2">Password</label>
-            <input
-              type="password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full border border-gray-300 p-2 rounded-md focus:border-blue-500"
-            />
-          </div>
+                <h1 className="text-3xl font-bold text-center text-indigo-700 mb-6">
+                    REGISTER
+                </h1>
 
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700"
-          >
-            Submit
-          </button>
+                <input
+                    type="text"
+                    placeholder="Enter your name"
+                    {...register("name")}
+                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                />
 
-        </form>
-      </div>
-    </div>
-  );
+                <p className="text-red-500 text-sm">{errors.name?.message}</p>
+
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                    {...register("email")}
+                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                />
+
+                <p className="text-red-500 text-sm">{errors.email?.message}</p>
+
+                <input
+                    type="password"
+                    placeholder="Enter your password"
+                    {...register("password")}
+                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                />
+
+                <p className="text-red-500 text-sm">{errors.password?.message}</p>
+
+                <input
+                    type="number"
+                    placeholder="Enter your age"
+                    {...register("age")}
+                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                />
+
+                <p className="text-red-500 text-sm">{errors.age?.message}</p>
+
+                <button
+                    type="submit"
+                    className="w-full bg-indigo-600 text-white p-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md mt-3"
+                >
+                    Register
+                </button>
+
+            </form>
+        </div>
+    );
 }
 
 export default Register;

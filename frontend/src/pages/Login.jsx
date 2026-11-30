@@ -1,24 +1,45 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import API from '../components/api';
 
 function Login() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  function formsubmit(e) {
+  const navigate = useNavigate();
+
+  async function formsubmit(e) {
     e.preventDefault();
 
-    console.log({
-      email,
-      password
-    });
+    try {
+      const response = await API.post("/api/user/login", {
+        email,
+        password
+      });
+
+      if (response.data.success === true) {
+        alert("Login successful!");
+        navigate("/dashboard");
+      } else {
+        alert(response.data.message);
+      }
+
+    } catch (error) {
+    console.log("Login Error:", error);
+    console.log("Server Response:", error.response?.data);
+    console.log("Status:", error.response?.status);
+
+    alert(error.response?.data?.message || error.message);
+}
+    
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
 
-      <div className="w-off max-w-sm bg-white p-8 rounded-lg shadow-md">
+      <div className="w-full max-w-sm bg-white p-8 rounded-lg shadow-md">
 
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
           Login
