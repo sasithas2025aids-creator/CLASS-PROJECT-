@@ -8,25 +8,42 @@ import API from "../components/api";
 function Register() {
     const navigate = useNavigate();
 
-    const { register, handleSubmit, formState: { errors } } = useForm({
+    const {
+        register,
+        handleSubmit,
+        formState: { errors }
+    } = useForm({
         resolver: zodResolver(registerSchema)
     });
 
     const onSubmit1 = async (data) => {
-        console.log(data);
+        console.log("Register Data:", data);
 
         try {
             const response = await API.post("/api/user/register", data);
+
+            console.log("Server Response:", response.data);
 
             if (response.data.success === true) {
                 alert("Registration successful!");
                 navigate("/");
             } else {
-                console.log(response.data);
+                alert(response.data.message);
             }
 
         } catch (error) {
-            console.log("Registration Error:", error.response?.data || error.message);
+            console.log(
+                "Registration Error:",
+                error.response?.data || error.message
+            );
+
+            console.log("Status:", error.response?.status);
+
+            alert(
+                error.response?.data?.message ||
+                error.message ||
+                "Registration failed"
+            );
         }
     };
 
@@ -46,37 +63,45 @@ function Register() {
                     type="text"
                     placeholder="Enter your name"
                     {...register("name")}
-                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
                 />
 
-                <p className="text-red-500 text-sm">{errors.name?.message}</p>
+                <p className="text-red-500 text-sm">
+                    {errors.name?.message}
+                </p>
 
                 <input
                     type="email"
                     placeholder="Enter your email"
                     {...register("email")}
-                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
                 />
 
-                <p className="text-red-500 text-sm">{errors.email?.message}</p>
+                <p className="text-red-500 text-sm">
+                    {errors.email?.message}
+                </p>
 
                 <input
                     type="password"
                     placeholder="Enter your password"
                     {...register("password")}
-                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
                 />
 
-                <p className="text-red-500 text-sm">{errors.password?.message}</p>
+                <p className="text-red-500 text-sm">
+                    {errors.password?.message}
+                </p>
 
                 <input
                     type="number"
                     placeholder="Enter your age"
-                    {...register("age")}
-                    className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                    {...register("age", { valueAsNumber: true })}
+                    className="w-full border border-gray-300 p-3 rounded-lg mb-2"
                 />
 
-                <p className="text-red-500 text-sm">{errors.age?.message}</p>
+                <p className="text-red-500 text-sm">
+                    {errors.age?.message}
+                </p>
 
                 <button
                     type="submit"
