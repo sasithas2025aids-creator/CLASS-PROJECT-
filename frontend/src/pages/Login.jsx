@@ -20,8 +20,10 @@ function Login() {
       });
 
       if (response.data.success === true) {
+         localStorage.setItem("token", response.data.token);
         alert("Login successful!");
         navigate("/dashboard");
+       
       } else {
         alert(response.data.message);
       }

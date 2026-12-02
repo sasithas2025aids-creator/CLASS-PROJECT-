@@ -7,8 +7,16 @@ const {
     getusers
 } = require("../controller/userController");
 
+const authmiddleware = require("../middleware/authmiddleware");
+const authorizerole = require("../middleware/rolemiddleware");
+
+
 router.post("/register", registerUser);
 router.post("/login", loginUser);
-router.get("/getusers", getusers);
+router.get("/getusers",
+     authmiddleware,
+     authorizerole("admin"),
+     getusers
+    )
 
 module.exports = router;

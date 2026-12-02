@@ -12,10 +12,10 @@ import Settings from "./pages/Settings";
 import Team from "./pages/Team";
 
 // Admin pages
-import Adminlayout from "./pages/admin/Adminlayout";
-import AdminDashboard from "./pages/admin/Dashboard";
-import AdminSettings from "./pages/admin/Settings";
-import Userdetails from "./pages/admin/Userdetails";
+import Adminlayout from "./pages/Admin/Adminlayout";
+import AdminDashboard from "./pages/Admin/Dashboard";
+import AdminSettings from "./pages/Admin/Settings";
+import Userdetails from "./pages/Admin/Userdetails";
 
 function App() {
     return (
