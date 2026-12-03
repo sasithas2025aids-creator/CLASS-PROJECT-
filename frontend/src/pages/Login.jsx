@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode';
 import API from '../components/api';
 
 function Login() {
@@ -14,28 +15,40 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response = await API.post("/api/user/login", {
+      const response = await API.post("/api/auth/login", {
         email,
         password
       });
 
       if (response.data.success === true) {
-         localStorage.setItem("token", response.data.token);
-        alert("Login successful!");
-        navigate("/dashboard");
-       
+
+        // Store JWT token
+        localStorage.setItem("token", response.data.token);
+
+        // Decode JWT token
+        const decoded = jwtDecode(response.data.token);
+
+        console.log(decoded);
+
+        // Check user role
+        if (decoded.role === "admin") {
+          navigate("/admin/dashboard");
+        } else {
+          navigate("/userdetails");
+        }
+
       } else {
         alert(response.data.message);
       }
 
     } catch (error) {
-    console.log("Login Error:", error);
-    console.log("Server Response:", error.response?.data);
-    console.log("Status:", error.response?.status);
 
-    alert(error.response?.data?.message || error.message);
-}
-    
+      console.log("Login Error:", error);
+      console.log("Server Response:", error.response?.data);
+      console.log("Status:", error.response?.status);
+
+      alert(error.response?.data?.message || error.message);
+    }
   }
 
   return (

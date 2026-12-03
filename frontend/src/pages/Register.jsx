@@ -20,7 +20,7 @@ function Register() {
         console.log("Register Data:", data);
 
         try {
-            const response = await API.post("/api/user/register", data);
+            const response = await API.post("/api/auth/register", data);
 
             console.log("Server Response:", response.data);
 
